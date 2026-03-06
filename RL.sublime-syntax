@@ -1787,7 +1787,7 @@ contexts:
           set: expression-pop-bracket
         - match: (?=\S)
           set: [expression-subscript-args, expression]
-    - match: \?\?
+    - match: \?\?\??
       scope: keyword.control.rl
       set: [expression-ternary-colon, expression]
     - match: \?
