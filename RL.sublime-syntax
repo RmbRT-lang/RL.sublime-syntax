@@ -1605,6 +1605,19 @@ contexts:
       scope: keyword.rl
       set: expression-after-operand
   expression-close-cast-bracket:
+    - match: (:(?![:=]))
+      scope: string.symbolic.rl
+      push:
+        - match: \s+
+          scope: invalid.illegal
+        - match: (<[->]|[<>?!])
+          scope: string.symbolic.rl
+          pop: true
+        - match: '{{ident}}'
+          scope: string.symbolic.rl
+          pop: true
+        - match: \S+
+          scope: invalid.illegal
     - match: \>
       scope: keyword.rl
       set:
