@@ -150,7 +150,10 @@ contexts:
       scope: storage.type.name
       pop: true
   value-identifier:
-    - match: \b(RANGE|IOTA|IT|ITER|SIMD|CACHELINE|PAGE|CPU_TICK_RATE|KILO|MEGA|GIGA)\b
+    - match: \b(RANGE|IOTA|IT|ITER|SIMD|CACHELINE|PAGE|CPU_TICK_RATE|KILO|MEGA|GIGA|[KMG]I)\b
+      scope: constant.numeric.rl keyword.rl
+      pop: true
+    - match: \b(FLAGS)\b
       scope: constant.numeric.rl keyword.rl
       pop: true
     - match: '{{lowercase_ident}}(?=\s*::(?!=))'
