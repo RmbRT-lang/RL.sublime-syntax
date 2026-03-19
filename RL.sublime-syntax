@@ -1929,7 +1929,7 @@ contexts:
       - match: (?=\S)
         push: statement
   wait-or-sleep:
-    - match: \.{3}
+    - match: (\.{3}|\bPAUSE\b)
       scope: keyword
       set:
         - include: semicolon-close
