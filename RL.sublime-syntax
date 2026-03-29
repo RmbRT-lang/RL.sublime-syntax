@@ -516,6 +516,26 @@ contexts:
           - include: semicolon-close-noerr
       - include: blockstatement
       - include: semicolon-close-noerr
+  symbol-constant-type:
+    - match: (:(?![:=]))
+      scope: string.symbolic.rl
+      set:
+        - match: \s+
+          scope: invalid.illegal
+        - match: (<[->]|[<>?!])
+          scope: string.symbolic.rl
+          set: symbol-constant-type-template
+        - match: '{{ident}}'
+          scope: string.symbolic.rl
+          set: symbol-constant-type-template
+        - match: \S+
+          scope: invalid.illegal
+  symbol-constant-type-template:
+    - match: \.
+      scope: string.symbolic.rl
+      set: type-expression
+    - match: (?=\S)
+      pop: true
   symbol-constant:
     - match: (:(?![:=]))
       scope: string.symbolic.rl
@@ -1120,7 +1140,7 @@ contexts:
       scope: keyword.constant.rl
       set: [after-type-expr, type-qualifier]
     - match: (?=:(?!:))
-      set: [after-type-expr, type-qualifier, symbol-constant]
+      set: [after-type-expr, type-qualifier, symbol-constant-type]
   after-type-expr:
     - include: comments
     - match: \bOR\b
