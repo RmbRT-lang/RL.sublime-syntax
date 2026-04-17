@@ -1551,7 +1551,12 @@ contexts:
               set: [expression-pop-parenthese, type-expression]
     - match: "###"
       scope: keyword.operator.rl
-      set: [expression-after-operand, type-expression-symbol-plain-root]
+      set:
+        - match: \b(ENUM)\b
+          scope: keyword
+          set: [expression-after-operand, type-expression-symbol-plain-root]
+        - match: (?=\S)
+          set: [expression-after-operand, type-expression-symbol-plain-root]
     - match: \.{2}[!?]
       scope: keyword.rl
       set:
