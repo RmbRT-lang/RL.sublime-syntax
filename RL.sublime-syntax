@@ -764,8 +764,11 @@ contexts:
       scope: keyword.rl
       set:
         - match: \(
-          set: [expression-pop-parenthese, expression]
+          set: [alignment-pop-parenthese, expression]
     - match: (?=\S)
+      pop: true
+  alignment-pop-parenthese:
+    - match: \)
       pop: true
   member-function:
     - match: \b(VIRTUAL|ABSTRACT|OVERRIDE|FINAL)\b
