@@ -1075,7 +1075,7 @@ contexts:
       set: expression
     - match: ':'
       scope: keyword.operator.rl
-      set: [variable-initialiser, type-expression]
+      set: [variable-initialiser, type-expression, alignment-or-nothing]
   variable-initialiser:
     - include: comments
     - match: ':='
