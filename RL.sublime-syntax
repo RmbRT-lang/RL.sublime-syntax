@@ -1520,6 +1520,9 @@ contexts:
     - match: \b(TRUE|FALSE|NULL|BARE|HERE)\b
       scope: constant.language.rl
       set: expression-after-operand
+    - match: \(\s*\)
+      scope: keyword.rl
+      set: expression-after-operand
     - match: \b(COPY_RTTI)\b
       scope: keyword
       set:
