@@ -4,7 +4,7 @@
 name: RmbRT Language
 file_extensions:
   - rl
-first_line_match: (\binclude\b.*|\(/(RL|rl)/\))
+first_line_match: (^INCLUDE |\(/(RL|rl)/\))
 scope: source.rl
 variables:
   ident: \b[a-zA-Z_][a-zA-Z0-9_]*\b
