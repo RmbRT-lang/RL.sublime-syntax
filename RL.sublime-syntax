@@ -755,7 +755,7 @@ contexts:
         1: entity.name.function.rl
         2: meta.function-call.c
       set: [function-meta, function-after-head, function-arguments]
-    - match: '({{ident}})\s*(:)(?![:=])'
+    - match: '({{ident}})\s*(\.?:)(?![:=])'
       captures:
         1: constant.numeric.rl
       set: [semicolon-close, variable-initialiser, type-expression, alignment-or-nothing]
@@ -810,7 +810,7 @@ contexts:
           scope: invalid.illegal.rl
           pop: true
     - include: member-function
-    - match: '({{ident}})\s*(:)(?![:=])'
+    - match: '({{ident}})\s*(\.?:)(?![:=])'
       captures:
         1: variable.other.readwrite.member.rl
       set: [semicolon-close, type-expression, alignment-or-nothing]
@@ -886,7 +886,7 @@ contexts:
       scope: invalid.illegal
   function-arg:
     - include: comments
-    - match: '({{ident}})\s*:(?!:)'
+    - match: '({{ident}})\s*\.?:(?!:)'
       captures:
         1: constant.numeric.rl
       set: [function-arg-default-init, type-expression, alignment-or-nothing]
@@ -1012,7 +1012,7 @@ contexts:
         1: constant.numeric.rl
         2: keyword.operator.rl
       set: [semicolon-close, expression]
-    - match: '({{ident}})\s*(:)(?![:=])'
+    - match: '({{ident}})\s*(\.?:)(?![:=])'
       captures:
         1: constant.numeric.rl
       set:
@@ -1033,7 +1033,7 @@ contexts:
         1: constant.numeric.rl
         2: keyword.operator.rl
       set: expression
-    - match: '{{ident}}\s*(:)(?![:=])'
+    - match: '{{ident}}\s*(\.?:)(?![:=])'
       captures:
         1: keyword.operator.rl
       set: [variable-initialiser, type-expression]
