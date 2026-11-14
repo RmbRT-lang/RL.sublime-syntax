@@ -2004,7 +2004,7 @@ contexts:
     - include: comments
     - match: \b(ELSE)\b
       scope: keyword.control.rl
-      set: [statement, control-label]
+      set: statement
     - match: (?=\S)
       pop: true
   type-switch:
