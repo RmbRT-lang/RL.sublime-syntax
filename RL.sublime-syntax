@@ -2252,7 +2252,7 @@ contexts:
     - match: (?=\S)
       pop: true
   assert:
-    - match: \b(ASSERT)\b
+    - match: \b((STATIC\s+)?ASSERT)\b
       scope: keyword.control.rl
       set:
         - match: \(
