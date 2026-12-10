@@ -1085,6 +1085,8 @@ contexts:
         scope: keyword
         pop: true
       - include: expression
+      - match: ':'
+        scope: operator.keyword.rl
     - match: \(
       scope: meta.function-call.rl
       set: [arg-or-close]
@@ -1104,6 +1106,9 @@ contexts:
     - match: (?=\S)
       set: [constructor-call, expression]
   constructor-call:
+    - match: ':'
+      scope: keyword.operator.rl
+      push: expression
     - match: ','
       push: expression
     - match: \)
@@ -1621,6 +1626,9 @@ contexts:
     - match: \S
       scope: invalid.illegal
   expression-tuple-after-value:
+    - match: ':'
+      scope: keyword.operator.rl
+      push: expression
     - match: \,
       push: expression
     - match: \;
@@ -1856,6 +1864,9 @@ contexts:
     - match: \S
       scope: invalid.illegal
   call-arguments:
+    - match: ':'
+      scope: keyword.operator.rl
+      push: expression
     - match: \)
       scope: meta.function-call.c
       set: expression-after-operand
