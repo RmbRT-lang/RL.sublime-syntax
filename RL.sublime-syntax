@@ -2010,6 +2010,8 @@ contexts:
       - match: \(
         set: [if-after-condition, variable-or-expression]
   if-after-condition:
+    - match: ;
+      push: variable-or-expression
     - match: \)
       set: [if-after-statement, statement]
   if-after-statement:
